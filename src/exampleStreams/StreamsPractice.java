@@ -370,10 +370,10 @@ public class StreamsPractice {
         // Q31: Sort nullableWords alphabetically with nulls placed last
         // Expected: [Java, Java, Kafka, Spring, null, null]
         // TODO: System.out.println("Q31: " + ...);
-        System.out.println("Q31: " + nullableWords.stream()
+       /* System.out.println("Q31: " + nullableWords.stream()
                 .sorted(Comparator.nullsLast(Comparator.naturalOrder())
                 )
-                .toList());
+                .toList());*/
         // Q32: First 8 Fibonacci numbers using Stream.iterate
         // Expected: [0, 1, 1, 2, 3, 5, 8, 13]
         // TODO: System.out.println("Q32: " + ...);
@@ -444,14 +444,22 @@ public class StreamsPractice {
         // Q48: Name of the lowest-paid employee
         // Expected: Grace
         // TODO: System.out.println("Q48: " + ...);
-
+       /* System.out.println("Q48: " + employees.stream()
+                .sorted(Comparator.comparing(Employee::salary))
+                .findFirst()
+                .map(e -> e.name)
+                .orElse("NotFound"));*/
         // Q49: Extract all present strings from optList using Optional::stream
         // Expected: [Java, Spring, Kafka]
         // TODO: System.out.println("Q49: " + ...);
-
+        System.out.println("Q49: " +optList.stream()
+                .flatMap(Optional::stream)
+                .filter(Objects::nonNull)
+                .toList());
         // Q50: Custom Collector.of() joining uppercase employee names with " | "
         // Expected: ALICE | BOB | CHARLIE | DIANA | EVAN | FRANK | GRACE | HEIDI
         // TODO: System.out.println("Q50: " + ...);
+//        System.out.println("Q50: " +employees.stream().map(e->e.name.toUpperCase()).collect(Collectors.joining(" | ")));
     }
 
     record Employee(int id, String name, String dept, String city,
