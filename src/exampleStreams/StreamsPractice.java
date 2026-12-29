@@ -465,5 +465,14 @@ public class StreamsPractice {
     record Employee(int id, String name, String dept, String city,
                     double salary, List<String> skills) {
     }
+
+   /*  Select distinct salary from (SELECT salary,
+    dense_rank over( order by salary desc) as rnk from
+     employees) t where rnk=2;*/
+   /*Delete from
+    users where
+    ID NOT
+    IN (select min(id) from users grouup by email );*/
+    
 }
 
